@@ -126,3 +126,12 @@ the user is key to most components, so an account is added to allow components, 
 
 ![image](https://user-images.githubusercontent.com/183849/182524408-50f3c43b-b96b-4695-ba2e-2c0886fc1d97.png)
 
+## Tenancy
+
+Tenancies are an RBAC mechanism in most components
+
+It works slightly differently with Components in a Zone vs Components that are Platform Services.
+
+with Zoned components, it will only set up access if the Tenancy Filter is met
+
+![image](https://user-images.githubusercontent.com/183849/182525892-921880eb-5b69-41a3-9ba2-1039a0d7f913.png)
