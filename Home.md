@@ -135,3 +135,14 @@ It works slightly differently with Components in a Zone vs Components that are P
 with Zoned components, it will only set up access if the Tenancy Filter is met
 
 ![image](https://user-images.githubusercontent.com/183849/182525892-921880eb-5b69-41a3-9ba2-1039a0d7f913.png)
+
+## Member
+
+Each component will use the roles which are set up via the Tenancy, this part will assign access
+
+here is an over simplified version of what to consider
+
+![image](https://user-images.githubusercontent.com/183849/182527153-c45255aa-d51d-4bde-9f20-a857804f8e0a.png)
+
+
+![image](https://user-images.githubusercontent.com/183849/182527046-5c21b88c-7453-47c1-b3d5-3997178935ce.png)
