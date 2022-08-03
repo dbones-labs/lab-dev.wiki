@@ -115,3 +115,14 @@ the 3 resource types represent a configured component (the configuration of the 
 #   /cd <- optional (vNext)
 #     deployment yamls for the above components
 ```
+
+# Core Resource Interactions
+
+Resources are no island when one is created, it will update the state of several components around it.
+
+## User
+
+the user is key to most components, so an account is added to allow components, without any access to non-public resources.
+
+![image](https://user-images.githubusercontent.com/183849/182524408-50f3c43b-b96b-4695-ba2e-2c0886fc1d97.png)
+
