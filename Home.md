@@ -1,0 +1,117 @@
+# lab-dev
+
+A project to set up all the development tooling for a company/organization
+
+It's opinionated, on how a company works, however, the opinions are simple (compared with others that could be implemented)
+
+The project relies on Gitops and Kubernetes Operators (KubeOps). By using the Provided CRD's it will setup users, tenancies, services, and more.
+
+# Core Resources
+
+## Organisation
+
+The organization is where we create the top-level structure
+
+![image](https://user-images.githubusercontent.com/183849/182514632-d11ae2cf-1cf3-4f2a-b55d-3448c3979ce3.png)
+
+- **Account** - The engineers in the organization (will invite and remove engineers from the organization)
+- **Tenancy** - This is a group of engineers (accounts), services, and libraries.
+- **Environment** - The environments used for the development and running of services (develop, production, etc) - `note` one environment must represent production
+- **Zone** - groups of hosting technologies that are associated with an environment and location.
+- **Platform-Services** - These are special services that are reused across multiple environments and zones. This is not a resource unlike the others (but the icon represents several resources)
+
+
+```
+# /lab [REPO] <- manually created, but then this will assume ownership
+#   dbones-labs.yaml
+#
+#   /platform-services
+#     github.yaml
+#     rancher.yaml
+#     discord.yaml
+#      
+#   /users
+#     dbones.yaml
+#     bob.yaml
+#     sammi.yaml
+#
+#   /tenencies
+#     platform.yaml
+#     galaxy.yaml
+#     open-sourcerors.yaml
+#
+#   /environments
+#     production.yaml
+#     develop.yaml
+#
+#   /zones
+#     apex.yaml
+#     frontier.yaml
+```
+
+ 
+### Platform Service
+
+These are special services that reside outside of the environments we develop in. they are shared across, and now more commonly are cloud services.
+
+![image](https://user-images.githubusercontent.com/183849/182515773-c386d7ec-bbbb-48f7-bfca-505da416c278.png)
+
+- **Github** - `CORE service` - other than the usual source control, this has a critical control mecanism for controlling the access (IdP).
+- **Rancher** - `CORE service` - this is how we implement GitOps (via fleet), and also control all compute clusters (adding the required RBAC controls)
+- **Discord** - (replaceable - vNext scope) communications tool which will be configured to support the Tenancy Model.
+- **Vault** - (vNext scope) a central secrets management component, as we set up services, teams, and databases, it will ensure all keys are rotated and safe.
+
+
+## Tenancy
+
+This is a team of engineers, with the services and libraries that they develop.
+
+Special conditions.
+- A Tenancy can be marked as a `Platform Tenancy` - these tenancies are allowed to modify the Org and Zones
+- Zone filter - this concept is to manage a tenancies access to certain zones (i.e. ones which are in the UK only or US)
+
+![image](https://user-images.githubusercontent.com/183849/182517110-712ac1d0-338b-4cad-86dc-5d6e0c5e81a6.png)
+
+- **Member** - which Accounts are members, note an Account can be a member of many Tenancies, member can have different types of membership
+- **FireFighter** - this denotes if a member has been provided special access to fix something in an emergency situation. (this is not a Resource we create via gitops, but via kubeops and github issues)
+- **Library** - software packages only require up to CI / Artifact store (not deployment)
+- **Service** - deployable software requires CD, possible logins, and credentials
+
+
+```
+# /tenancy-galaxy [REPO] <- this is created from the above org repo
+#   /members
+#     dbones.yaml
+#     sammi.yaml
+#   /services
+#     billing.yaml
+#  /libraries
+#    core.yaml
+#   /cd
+#     deployment yamls for the above components
+```
+
+## Zone
+
+A collection of clusters (Kubernetes, Postgres, etc), which are associated with an Environment, and location
+
+can only be modified by a platform tenancy, with the correct filter.
+
+![image](https://user-images.githubusercontent.com/183849/182518898-f6978846-90dc-4871-b017-689782b9cf0b.png)
+
+- **Kubernetes** - a compute cluster, used to set up RBAC, deployments
+- **Postgres** - database cluster, will setup databases, logins and roles
+- **RabbitMq** - (vNext) - message broker, will setup logins
+
+the 3 resource types represent a configured component (the configuration of the component can happen in this repo too, or externally)
+
+```
+# /zone-frontier this is production [REPO] <- this is created from the above org repo
+#   /clusters
+#     kubernetes-aqua.yaml
+#     postgres-spike.yaml
+#     postgres-goku.yaml
+#     rabbitmq-asuna.yaml
+#   /cd <- optional (vNext)
+#     deployment yamls for the above components
+```
