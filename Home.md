@@ -163,7 +163,7 @@ access to secrets is not allowed they should be linked up via the Services yaml.
 
 a process to provide an account the admin role in production for a limited amount of time
 
-not this is the assignment of a role, not the creation of a burner account, any changes should be audited against the user, thus the role is assigned and then removed.
+note this is the assignment of a role, not the creation of a burner account, any changes should be audited against the user, thus the role is assigned and then removed.
 
 ![image](https://user-images.githubusercontent.com/183849/182531312-820f9748-d04d-43c2-a46d-ae4ce3c2e31a.png)
 
