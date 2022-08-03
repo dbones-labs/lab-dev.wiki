@@ -140,9 +140,19 @@ with Zoned components, it will only set up access if the Tenancy Filter is met
 
 Each component will use the roles which are set up via the Tenancy, this part will assign access
 
-here is an over simplified version of what to consider
+here is an oversimplified version of what to consider
 
 ![image](https://user-images.githubusercontent.com/183849/182527153-c45255aa-d51d-4bde-9f20-a857804f8e0a.png)
 
+note that the membership has different levels
 
-![image](https://user-images.githubusercontent.com/183849/182527046-5c21b88c-7453-47c1-b3d5-3997178935ce.png)
+- member - full member
+- guest - someone that can contribute to a tenancy, but is not a member
+- owner - is still just a member, just denotes someone that owns this tenancy
+
+
+|                      | Data                                | Compute                             | Code                           | Issues                                  |
+|----------------------|-------------------------------------|-------------------------------------|--------------------------------|-----------------------------------------|
+| Member               | prod - no access /  non-prod - CRUD | prod - read-only /  non-prod - CRUD | Push / can view private repo's | Raise / Close / request FF / Approve FF |
+| Guest                | Prod - no access / non-prod - CRUD  | prod - read-only /  non-prod - CRUD | Pull / can view private repo's | Raise                                   |
+| Account not a member | no access                           | no access                           | Pull on all internal repo's    | Raise                                   |
