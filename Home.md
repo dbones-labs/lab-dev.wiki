@@ -156,3 +156,13 @@ note that the membership has different levels
 | Member               | prod - no access /  non-prod - CRUD | prod - read-only /  non-prod - CRUD | Push / can view private repo's | Raise / Close / request FF / Approve FF |
 | Guest                | Prod - no access / non-prod - CRUD  | prod - read-only /  non-prod - CRUD | Pull / can view private repo's | Raise                                   |
 | Account not a member | no access                           | no access                           | Pull on all internal repo's    | Raise                                   |
+
+access to secrets is not allowed they should be linked up via the Services yaml.
+
+## Firefighter
+
+a process to provide an account the admin role in production for a limited amount of time
+
+not this is the assignment of a role, not the creation of a burner account, any changes should be audited against the user, thus the role is assigned and then removed.
+
+![image](https://user-images.githubusercontent.com/183849/182530818-41bb960d-bf51-4364-b8aa-eafc8d35e6e0.png)
