@@ -179,6 +179,8 @@ Also, service will be configured in a Tenancy (Repo), however, this design needs
 - Github - `core` - setup the repo and access, not that the Tenancies repo will be used for the deployment yaml
 - Postgres (rabbitmq etc) - optional, needs to setup the service in the component, and allow the correct tenancy access
 
+Ideally, Vault will be used, without this, ensuring the secret is available to the service in the cluster it will be running in is a challenge (under dev)
+
 # Credentials
 
 ## Tech User
