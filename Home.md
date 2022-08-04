@@ -190,13 +190,17 @@ the *initial* design is that the control plane (rancher local cluster) will have
 - **Kubernetes Clusters** - this is using the out-of-the-box Rancher control mechanism, the cluster has HTTPS access to Rancher
 - **Postgres / Rabbit** - these **may** require a jump-box/bastion to allow a encrypted SSH Tunnel to the component. where the bastion will implement further security measures such as IP Whitelisting & PEM file auth (this would be in addition to the credentials login at the component).
 
-## User ()
+## User 
+
+`to be confirmed - vNext will look to use Hashi Vault - this will change the management/access of these secrets`
 
 Even though the main aim of the game is to provide a closed/sealed architecture, we still need to provide engineers login access to components (in order to debug/operate)
 
 in this case, there are 2 types of credential management that need to be considered
 
-- **Global** - the account is on a public component, where the user will create their own credentials. the company may want to enforce a policy of MFA in these cases.
-- **Managed** - This is where the lab.dev will create the account, and therefore create the credentials. In this case, the credentials need to be made available to the user and also fully managed.
+- **Global** - the account is on a public component, where the user will create their own credentials. the company may want to enforce a policy of MFA in these cases. (Github, Discord, etc)
+- **Managed** - This is where the lab.dev will create the account, and therefore create the credentials. In this case, the credentials need to be made available to the user and also fully managed. (Postgres, RabbitMq, etc)
 
+![image](https://user-images.githubusercontent.com/183849/182746967-03843f51-14b0-4974-bc18-7ae65b871612.png)
 
+While in an initial implementation the goal is to allow the user access to only their credentials
