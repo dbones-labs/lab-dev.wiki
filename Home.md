@@ -161,9 +161,25 @@ access to secrets is not allowed they should be linked up via the Services yaml.
 
 ## Firefighter
 
-a process to provide an account the admin role in production for a limited amount of time
+a process to provide an account of the admin role in production for a limited amount of time
 
 note this is the assignment of a role, not the creation of a burner account, any changes should be audited against the user, thus the role is assigned and then removed.
 
 ![image](https://user-images.githubusercontent.com/183849/182531312-820f9748-d04d-43c2-a46d-ae4ce3c2e31a.png)
 
+# Setup
+
+## Tech User
+
+Each component that needs to be configured by this operator will require to provide credentials in the same namespace as the Organisation
+
+there are 2 patterns we could employ (however there may be more)
+
+- `Primer setup` - this is where a component is set up, either manual or by another automation process. and the credentials are copied into a Kubernetes secret
+- `Fleet setup` - it is possible that within a Zone repository, to configure the component, and save credentials into a Kubernetes secret
+
+![image](https://user-images.githubusercontent.com/183849/182738689-70c60642-444b-4d28-b31c-ce92f65e8d50.png)
+
+- Github - `Primer setup`
+- Rancher - `Primer setup`
+- Postgres - `Primer setup` / `Fleet setup`
