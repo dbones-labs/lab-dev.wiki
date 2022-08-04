@@ -167,11 +167,11 @@ note this is the assignment of a role, not the creation of a burner account, any
 
 ![image](https://user-images.githubusercontent.com/183849/182531312-820f9748-d04d-43c2-a46d-ae4ce3c2e31a.png)
 
-# Setup
+# Credentials
 
 ## Tech User
 
-Each component that needs to be configured by this operator will require to provide credentials in the same namespace as the Organisation
+Each component that needs to be configured by this operator will require to provide credentials in the same namespace as the Organisation resource
 
 there are 2 patterns we could employ (however there may be more)
 
@@ -180,6 +180,23 @@ there are 2 patterns we could employ (however there may be more)
 
 ![image](https://user-images.githubusercontent.com/183849/182738689-70c60642-444b-4d28-b31c-ce92f65e8d50.png)
 
-- Github - `Primer setup`
-- Rancher - `Primer setup`
-- Postgres - `Primer setup` / `Fleet setup`
+- Github - `Primer setup` - API key 
+- Rancher - `Primer setup` - API key 
+- Postgres - `Primer setup` / `Fleet setup` - Postgres login
+
+note that access to Zone components is a tricky thing to do.
+
+the *initial* design is that the control plane (rancher local cluster) will have access to the components via certain secure means
+- **Kubernetes Clusters** - this is using the out-of-the-box Rancher control mechanism, the cluster has HTTPS access to Rancher
+- **Postgres / Rabbit** - these **may** require a jump-box/bastion to allow a encrypted SSH Tunnel to the component. where the bastion will implement further security measures such as IP Whitelisting & PEM file auth (this would be in addition to the credentials login at the component).
+
+## User ()
+
+Even though the main aim of the game is to provide a closed/sealed architecture, we still need to provide engineers login access to components (in order to debug/operate)
+
+in this case, there are 2 types of credential management that need to be considered
+
+- **Global** - the account is on a public component, where the user will create their own credentials. the company may want to enforce a policy of MFA in these cases.
+- **Managed** - This is where the lab.dev will create the account, and therefore create the credentials. In this case, the credentials need to be made available to the user and also fully managed.
+
+
