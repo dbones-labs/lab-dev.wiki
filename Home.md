@@ -167,6 +167,18 @@ note this is the assignment of a role, not the creation of a burner account, any
 
 ![image](https://user-images.githubusercontent.com/183849/182531312-820f9748-d04d-43c2-a46d-ae4ce3c2e31a.png)
 
+## Service
+
+Service is interesting as it will have multiple optional components that may in-act on it.
+
+Also, service will be configured in a Tenancy (Repo), however, this design needs to support services being transitioned from one team to another (and not lose data)
+
+![image](https://user-images.githubusercontent.com/183849/182755460-54bb5eb6-7aa3-46a7-9e2c-652ae726e67e.png)
+
+- Rancher - `core` - will setup the compute and deployment for the service
+- Github - `core` - setup the repo and access, not that the Tenancies repo will be used for the deployment yaml
+- Postgres (rabbitmq etc) - optional, needs to setup the service in the component, and allow the correct tenancy access
+
 # Credentials
 
 ## Tech User
