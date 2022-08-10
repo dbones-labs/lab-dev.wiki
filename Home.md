@@ -218,3 +218,34 @@ in this case, there are 2 types of credential management that need to be conside
 ![image](https://user-images.githubusercontent.com/183849/182746967-03843f51-14b0-4974-bc18-7ae65b871612.png)
 
 While in an initial implementation the goal is to allow the user access to only their credentials
+
+# Fleet deployment (wip)
+
+using fleet is the power of this design, it handles the secrets issues for us, while providing a robust way to deploy
+
+![image](https://user-images.githubusercontent.com/183849/183825497-d6faaafb-5e23-4166-905a-bbeb23537ad4.png)
+
+there are a few parts to consider
+
+- the fleet again needs access to assets in the default namespace of the downstream cluster
+- the service account must have permissions to setup assets in the correct namepaces
+
+the tenancy repo is used to define what to deploy and where. master is what is the TRUE version for any of the deployment state (make use of pull request and fleet overlays)
+
+```
+# /tenancy-galaxy [REPO] <- this is created from the above org repo
+#   /members
+#     ...
+#   /services
+#     billing.yaml
+#   /cd
+#     /billing
+#       fleet.yaml - setup overlays
+#       /overlays
+#         /target-zone
+#     /service2
+#       fleet.yaml - setup overlays
+#     
+```
+
+
