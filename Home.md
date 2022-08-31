@@ -230,6 +230,30 @@ there are a few parts to consider
 - the fleet again needs access to assets in the default namespace of the downstream cluster
 - the service account must have permissions to setup assets in the correct namepaces
 
+## Fleet
+
+in order to setup the permissions for a gitRepo, a centeral fleet repo is automatically setup
+
+```
+/fleet
+    /clusters
+        /aqua
+            service123.yaml <- sets up the ns and role binding
+            fleet.yaml <- sets the critra to select the cluster
+        /spike
+            service123.yaml
+            fleet.yaml
+    /tenencies
+        tenancy1.yaml <- service account to deploy and bindings to the default lab roles
+    /lab
+        lab.yaml <- clusterRole and Role to access the default NS and create Ns's
+        tenancy.yaml <- clusterRole access for the deployment role in the service123xcy NS's
+```
+
+clusters are the only targeted part, the rest is (unilaterally) applied to all cluster
+
+## Tenancy
+
 the tenancy repo is used to define what to deploy and where. master is what is the TRUE version for any of the deployment state (make use of pull request and fleet overlays)
 
 ```
