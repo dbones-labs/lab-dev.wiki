@@ -243,8 +243,8 @@ in order to setup the permissions for a gitRepo, a centeral fleet repo is automa
         /spike
             service123.yaml
             fleet.yaml
-    /tenencies
-        tenancy1.yaml <- service account to deploy and bindings to the default lab roles
+    /tendencies
+        tenancy1.yaml <- service account to deploy and bindings to the default lab roles + gitRepo (which will reference this sa and gitrepo)
     /lab
         lab.yaml <- clusterRole and Role to access the default NS and create Ns's
         tenancy.yaml <- clusterRole access for the deployment role in the service123xcy NS's
