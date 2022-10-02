@@ -279,7 +279,7 @@ This is KEY to its extensibility.
 
 Let's Take the following, which is to show the concepts at play
 
-![image](https://user-images.githubusercontent.com/183849/193471452-2fe21d47-3aee-4093-b38d-907133eb8362.png)
+![image](https://user-images.githubusercontent.com/183849/193474148-6716866d-3680-44fc-b4ac-2e7a72f29fd2.png)
 
 ## Flow
 
