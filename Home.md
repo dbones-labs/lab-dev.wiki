@@ -271,5 +271,72 @@ the tenancy repo is used to define what to deploy and where. master is what is t
 #       fleet.yaml - setup overlays
 #     
 ```
+# Architecture
+
+Lab devs architecture tries to endorse Resources are things that are reacted on, the existence of a resource means several components will react.
+
+This is KEY to its extensibility.
+
+Let's Take the following, which is to show the concepts at play
+
+![image](https://user-images.githubusercontent.com/183849/193471452-2fe21d47-3aee-4093-b38d-907133eb8362.png)
+
+## Flow
+
+1. An engineer adds a Tenancy
+2. a number of technologies will act on this "event", which involves creating several resources per technology (we are only showing 1 per technology)
+ - (labdev) Postgres watches this and creates a `Role` Resource
+ - (labdev) Rancher watches this and creates a `GitRole` Resource (which is a Rancher Resource)
+ - (external) Teams watches this and create a `Team` Resource
+3. The "doer" controllers act, doing the correct CRUD against 1 thing
+ - (labdev) Postgres runs SQL to create the role
+ - (Rancher) Rancher Fleet creates the gitRepo to attach rancher to the correct git repo
+ - (Teams extension) Teams create a Team for the Tenancy, using the Teams API
+
+from one Tenancy Resource we update an eco-sytem, using 
+
+1. `choreography` when a resource is created, multiple controllers react to a resource
+2. `orchestration` when creating downstream resources, a controller creates a number of resources (i.e. Postgres Tenancy Resource, would create several Role Resources)
+3. `doing` reconciling technical components from a technology resource
+
+## Core Resource
+
+A set of resources, describing the world of a software development company.
+
+Examples:`Tenancy`, `Account`, `Environment`, `Service`
+
+The core Resource should be the only interaction point between the end-user (engineer) and all downstream components
+
+these will be reacted to by `Internal Technology` provides in labdev or `Extension Operator` developed by anyone.
+
+## Technology 
+
+how each technology reacts to the Core Resources, is separated by technology, encapsulating its behavior and integration for maintainability.
+
+is made of 2 parts (both are optional, depending on context)
+
+- Resource (gray area, rounded edges)
+- Controllers (green area, rounded edges)
+
+### Resource
+
+Resources at this level are to be treated as internal to this technology and any downstream components.
+
+The present resources of that technology, i.e
+
+- For Github: `user`, `team`, `repository` etc.... 
+- For Discord: `user`, `categoty`, `channel` etc 
+
+Resources are catagorized into 2 groups (as it will differ who owns the resource)
+
+- Technology (blue) - these are ones developed inside the component (this is true for lab.dev, Rancher, and external operators) and represent a thing/concept that needs to be controlled (CRUD)
+- External (purple) - these are resources, owned by a 3rd party, which we can manipulate for 3rd to manage accordingly.
+
+### Controllers
+
+For the lab.dev architecture, there 2 levels of controllers
+
+- Core Resource controllers - these react to Core Resources (i.e. Tenancy) and create Technology Resources (they should not contain component interaction code)
+- Technology Resource controller - placed in an Internal Folder, these react to the Technology Resource and manipulate the Technology Component to meet the desired State.
 
 
