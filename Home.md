@@ -338,7 +338,7 @@ Resources are catagorized into  groups (as it will differ who owns the resource)
 
 - Technology (blue) - these are ones developed inside the component (this is true for lab.dev, Rancher, and external operators) and represent a thing/concept that needs to be controlled (CRUD)
 - External (purple) - these are resources, owned by a 3rd party, which we can manipulate for 3rd to manage accordingly.
-- Configuration (orange) contains the setup of this technology in your situation, i.e. which accounts to use, or secrets.
+- Configuration (orange) contains the setup of this technology in your situation, i.e. which accounts to use, or secrets, any defaults. for Github there are several options we can configure. These settings are then used within that provider
 
 ### Controllers
 
