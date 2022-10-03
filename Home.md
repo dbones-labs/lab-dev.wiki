@@ -340,6 +340,8 @@ Resources are catagorized into  groups (as it will differ who owns the resource)
 - External (purple) - these are resources, owned by a 3rd party, which we can manipulate for 3rd to manage accordingly.
 - Configuration (orange) contains the setup of this technology in your situation, i.e. which accounts to use, or secrets, any defaults. for Github there are several options we can configure. These settings are then used within that provider
 
+NOTE: Engineers should not edit directly or be aware of the internal.lab.dev resources (blue)
+
 ### Controllers
 
 For the lab.dev architecture, there 2 levels of controllers
