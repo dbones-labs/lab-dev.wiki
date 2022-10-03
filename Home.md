@@ -348,3 +348,14 @@ For the lab.dev architecture, there 2 levels of controllers
 - Technology Resource controller - placed in an Internal Folder, these react to the Technology Resource and manipulate the Technology Component to meet the desired State.
 
 
+## Dependency between Technology
+
+most Technologies should be an isolated module (like a Service)
+
+HOWEVER, they may be cases where a technology integration, an example of this is Rancher, where its RBAC is driven from the Teams and Users in Github.
+
+![image](https://user-images.githubusercontent.com/183849/193487852-b95ec267-9c7d-452d-a6d7-b8eb11855132.png)
+
+in these cases, the Resources from Github may be required to setup Resources in Rancher (Rancher Controllers make use of Github Resources)
+
+Use with Caution and keep to a minimum
