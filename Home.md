@@ -356,6 +356,29 @@ HOWEVER, they may be cases where a technology integration, an example of this is
 
 ![image](https://user-images.githubusercontent.com/183849/193487852-b95ec267-9c7d-452d-a6d7-b8eb11855132.png)
 
-in these cases, the Resources from Github may be required to setup Resources in Rancher (Rancher Controllers make use of Github Resources)
+in these cases, the Resources from Github may be required to set up Resources in Rancher (Rancher Controllers make use of GitHub Resources)
 
 Use with Caution and keep to a minimum
+
+## Ids (isolating multiple ids which represent the same object)
+
+There will be many occations where one resource will be represented in multiple systems.
+
+A great example is User Ids. This id is in all these systems will be different, but all represent the user.
+
+![image](https://user-images.githubusercontent.com/183849/193490164-509e1b02-fc26-4782-9699-0eb3eb200561.png)
+
+Ids fall into 2 categories
+
+- External - accounts created outside the control of lab.dev
+- Company - the resource which are in control of Lab.dev
+
+In both cases, we require to map the Technology Resource back to the Core, and try to isolate the Technology ids at the edges
+
+![image](https://user-images.githubusercontent.com/183849/193491554-232c8f17-c89b-459e-b30d-ccf8e4de6e7a.png)
+
+in the example, you can see both Technologies, can store particulars about the integration, which does not leak back into the main code
+
+EXCEPTION: just for the UX, we allow the main Account to use ExternalReference to help setup (that is all), in theory, an engineer could create the github.internal.lab.dev/v1/User Resource, however we did not want people to have to understand all the *.interal.lab.dev resources.
+
+
