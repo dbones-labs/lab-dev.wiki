@@ -401,6 +401,6 @@ In both cases, we require to map the Technology Resource back to the Core, and t
 
 in the example, you can see both Technologies, can store particulars about the integration, which does not leak back into the main code
 
-EXCEPTION: just for the UX, we allow the main Account to use ExternalReference to help setup (that is all), in theory, an engineer could create the github.internal.lab.dev/v1/User Resource, this support that we did not want people to have to understand all the *.interal.lab.dev resources.
+EXCEPTION: just for the UX, we allow the main Account to use ExternalReference to help setup (that is all), in theory, an engineer could create the github.internal.lab.dev/v1/User Resource, this supports that we did not want people to have to understand all the *.interal.lab.dev resources.
 
 
