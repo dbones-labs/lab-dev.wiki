@@ -279,9 +279,16 @@ This is KEY to its extensibility.
 
 Let's Take the following, which is to show the concepts at play
 
-![image](https://user-images.githubusercontent.com/183849/193474148-6716866d-3680-44fc-b4ac-2e7a72f29fd2.png)
+![image](https://user-images.githubusercontent.com/183849/193486698-847d6e00-561c-45f3-816a-2746badc56cf.png)
 
 ## Flow
+
+Setting up 
+
+1. an Engineer will setup each technology, by adding the resource of the same name (orange), not fully shown in the diagram, 
+- this may run against each technology with an according to Controller.
+
+Adding a core element - such as adding a Tenancy
 
 1. An engineer adds a Tenancy
 2. a number of technologies will act on this "event", which involves creating several resources per technology (we are only showing 1 per technology)
@@ -327,10 +334,11 @@ The present resources of that technology, i.e
 - For Github: `user`, `team`, `repository` etc.... 
 - For Discord: `user`, `categoty`, `channel` etc 
 
-Resources are catagorized into 2 groups (as it will differ who owns the resource)
+Resources are catagorized into  groups (as it will differ who owns the resource)
 
 - Technology (blue) - these are ones developed inside the component (this is true for lab.dev, Rancher, and external operators) and represent a thing/concept that needs to be controlled (CRUD)
 - External (purple) - these are resources, owned by a 3rd party, which we can manipulate for 3rd to manage accordingly.
+- Configuration (orange) contains the setup of this technology in your situation, i.e. which accounts to use, or secrets.
 
 ### Controllers
 
