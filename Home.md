@@ -8,6 +8,26 @@ The project relies on Gitops and Kubernetes Operators (KubeOps). By using the Pr
 
 # Core Resources
 
+The Core Resources will allow you to describe your software organisation
+
+for example:
+
+A Cloud / Cluster view
+
+![image](https://user-images.githubusercontent.com/183849/193494586-9fe30932-aa75-4fbd-9c8c-e2a1409efdde.png)
+
+Access to the Clusters
+
+![image](https://user-images.githubusercontent.com/183849/193494662-c86c0c04-07c0-4bf2-af41-39daa1067be4.png)
+
+as you look at the core resources below, think how it maps back to the above or even your setup
+
+NOTE
+The following, altho can be used to set up a number of different infrastructures, there is one stand out based opinion
+
+The team structure is flat, there are no teams that report to other teams, and the focus is delivery not reporting lines. 
+
+
 ## Organisation
 
 The organization is where we create the top-level structure
